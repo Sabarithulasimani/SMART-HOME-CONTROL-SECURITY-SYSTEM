@@ -1,0 +1,47 @@
+int ldrPin = A0;
+int tempPin = A2;
+int pirPin = 8;
+int lightLED = 9;
+int fanLED = 10;
+int buzzer = 11;
+int alertLED = 12;
+
+void setup() {
+  pinMode(lightLED, OUTPUT);
+  pinMode(fanLED, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+  pinMode(alertLED, OUTPUT);
+  pinMode(pirPin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int ldrValue = analogRead(ldrPin);
+  Serial.print("LDR Value: ");
+  Serial.println(ldrValue);
+  if (ldrValue < 500)
+    digitalWrite(lightLED, HIGH);
+  else
+    digitalWrite(lightLED, LOW);
+
+  int tempValue = analogRead(tempPin);
+  float temperature = (tempValue * 5.0 / 1023.0) * 100;
+  Serial.print("Simulated Temperature: ");
+  Serial.println(temperature);
+  if (temperature > 30)
+    digitalWrite(fanLED, HIGH);
+  else
+    digitalWrite(fanLED, LOW);
+
+  int motion = digitalRead(pirPin);
+  if (motion == HIGH) {
+    digitalWrite(buzzer, HIGH);
+    digitalWrite(alertLED, HIGH);
+    Serial.println("Motion Detected!");
+  } else {
+    digitalWrite(buzzer, LOW);
+    digitalWrite(alertLED, LOW);
+  }
+
+  delay(500);
+}
