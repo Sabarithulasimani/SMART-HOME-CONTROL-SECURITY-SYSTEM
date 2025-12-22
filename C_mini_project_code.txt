@@ -5,7 +5,6 @@ int lightLED = 9;
 int fanLED = 10;
 int buzzer = 11;
 int alertLED = 12;
-
 void setup() {
   pinMode(lightLED, OUTPUT);
   pinMode(fanLED, OUTPUT);
@@ -14,7 +13,6 @@ void setup() {
   pinMode(pirPin, INPUT);
   Serial.begin(9600);
 }
-
 void loop() {
   int ldrValue = analogRead(ldrPin);
   Serial.print("LDR Value: ");
@@ -23,7 +21,6 @@ void loop() {
     digitalWrite(lightLED, HIGH);
   else
     digitalWrite(lightLED, LOW);
-
   int tempValue = analogRead(tempPin);
   float temperature = (tempValue * 5.0 / 1023.0) * 100;
   Serial.print("Simulated Temperature: ");
@@ -32,7 +29,6 @@ void loop() {
     digitalWrite(fanLED, HIGH);
   else
     digitalWrite(fanLED, LOW);
-
   int motion = digitalRead(pirPin);
   if (motion == HIGH) {
     digitalWrite(buzzer, HIGH);
@@ -42,6 +38,5 @@ void loop() {
     digitalWrite(buzzer, LOW);
     digitalWrite(alertLED, LOW);
   }
-
   delay(500);
 }
